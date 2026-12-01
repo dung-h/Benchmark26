@@ -1,0 +1,9 @@
+{
+  "description": "Graph+MLP + shots with every edge removed, epoch selected and retrained like the model with edges: seed predictions, medians and error metrics.",
+  "script": "experiments/qpu/retrain_graph_no_edges.py",
+  "cells": 30,
+  "files": {
+    "metrics.csv": "f0721648613f0855060b2a527f9b82dfb72e5876fd1954cae9c7933fbc2da06b",
+    "predictions.csv": "159452ccd73366dbbd0a48a121aaf2c9d403a05151ec0a184a1f54848f32ae7f"
+  }
+}

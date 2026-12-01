@@ -5,12 +5,12 @@
 These terms are used the same way in every document and in the code.
 
 - **Observation**: one row of the study dataset: one archived QPU run, or for QPack the mean over the timings of one workflow. It has a circuit, a shot count, a backend and one archived runtime label.
-- **Label**: the archived runtime of an observation, in seconds. Each source defines it differently (see the table below).
+- **Label**: the archived runtime of an observation, in seconds, taken from the `time_taken` field of IBM job results.
 - **Source**: where the observation comes from. There are three: Ma–Li, Qonductor and QPack.
 - **Logical circuit**: the circuit before it is compiled to a backend's native gates. The neural estimators take it as input. For Qonductor it is reconstructed from the circuit family and width, not recovered byte for byte.
 - **Physical circuit**: the circuit after compilation to a backend's native gates. The analytical estimators score the saved physical circuit of each observation. For Qonductor this is the circuit that was submitted.
 - **Logical-circuit group**: observations whose circuits differ only in gate angles. Details below.
-- **Estimator**: anything that maps an input to a predicted runtime: a neural model, the regression selector, or an analytical duration formula.
+- **Estimator**: anything that maps an input to a predicted runtime: a neural model, the regression selector (the Qonductor model in the paper), or an analytical duration formula.
 - **Group-balanced MAE (GB-MAE)**: the mean absolute error in seconds, averaged within each group and then over groups, so every group counts once. It is the primary metric.
 
 ## Dataset
@@ -19,23 +19,23 @@ The study uses 3,443 archived QPU observations in 203 logical-circuit groups.
 
 | Source | Observations | Groups | Runtime label |
 | --- | ---: | ---: | --- |
-| Ma–Li | 340 | 148 | Reported execution time |
-| Qonductor | 3,058 | 49 | Job execution duration |
-| QPack | 45 | 6 | Arithmetic mean over 3,854 constituent workflow timings |
+| Ma–Li | 340 | 148 | Mean of three executions at 1,024 shots |
+| Qonductor | 3,058 | 49 | One single-circuit job, 1 to 20,000 shots |
+| QPack | 45 | 6 | Mean over the optimizer steps of one workflow at 4,096 shots (3,854 values in all) |
 
-The labels come from different clocks. They share a unit, not a measurement boundary, and are interpreted per source.
+A label covers all shots and may include per-shot and per-job components besides gate execution. The sources differ in how a label is aggregated, so errors are also reported per source.
 
 A logical-circuit group collects circuits that differ only in gate angles, so that closely related inputs never fall on both sides of a group-disjoint split. A group is an evaluation unit, not necessarily one QASM file, job or physical circuit. Code and tables call it `group_id` or `structural_group`.
 
 ## Evaluation settings
 
-| Setting | Held out | Folds |
-| --- | --- | --- |
-| E1 | Logical-circuit groups (unseen structures) | 5 outer × 4 inner |
-| E2 | Random observations, stratified by source; groups may repeat | 5 outer × 4 inner |
-| E3 | Backend contexts; structures may appear on other backends | 10 outer cases |
+| Setting | Name in the paper | Held out | Folds |
+| --- | --- | --- | --- |
+| E1 | Unseen-circuit split | Logical-circuit groups (unseen structures) | 5 outer × 4 inner |
+| E2 | Random split | Random observations, stratified by source; groups may repeat | 5 outer × 4 inner |
+| E3 | Unseen-backend split | One backend at a time; structures may appear on other backends | 10 outer cases |
 
-Feature transformations are fitted on training partitions only. Neural models select their epoch on the inner validation fold and are then trained anew on the whole outer-training partition for that number of epochs (`experiments/qpu/retrain_neural.py`); the compiled-feature MLP and the graph ablation are retrained the same way (`experiments/compiled_input/retrain_structural_mlp.py`, `experiments/qpu/retrain_graph_ablation.py`); the two compiled-graph models keep the selected model fitted on inner folds 1–3. The Qonductor-style regression selector chooses one model family and candidate per outer fold on inner validation, then refits it on the outer training data; it does not choose per test row.
+Feature transformations are fitted on training partitions only. Neural models select their epoch on the inner validation fold and are then trained anew on the whole outer-training partition for that number of epochs. This holds for the four neural models of the main benchmark, the compiled-feature MLP, the two compiled-graph models, the graph ablation and the graph model without edges; each has a `retrain_*.py` script in `experiments/qpu/` or `experiments/compiled_input/`. The Qonductor-style regression selector chooses one model family and candidate per outer fold on inner validation, then refits it on the outer training data; it does not choose per test row.
 
 ## Metrics
 

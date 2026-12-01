@@ -4,9 +4,9 @@
 graph_ablation_runner.py fits each model on inner folds 1-3 and keeps the epoch with
 the lowest error on inner fold 0. This script trains the same model with the same seed
 on all four inner folds for that number of epochs, refits the feature transforms on
-those rows and predicts the outer test rows with the final weights. The errors of the
-graph model with and without edges in the paper come from these models. MLP, graph and
-graph without edges, E1 and E2: 90 cells.
+those rows and predicts the outer test rows with the final weights. These are the models
+of the graph ablation; the paper's comparison with and without edges is made by
+retrain_graph_no_edges.py. MLP, graph and graph without edges, E1 and E2: 90 cells.
 
     B26_RUN_DIR=/path/to/finished/graph_ablation_run \
         python3 experiments/qpu/retrain_graph_ablation.py --output /path/to/out

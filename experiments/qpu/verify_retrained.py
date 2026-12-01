@@ -20,12 +20,16 @@ ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results/retrained_neural"
 COMPILED = ROOT / "results/retrained_compiled_mlp"
 ABLATION = ROOT / "results/retrained_graph_ablation"
+COMPILED_DAG = ROOT / "results/retrained_compiled_dag"
+NO_EDGES = ROOT / "results/retrained_graph_no_edges"
 SEEDS = (42, 1234, 31415)
 EXPECTED = {"E1": ("M0", "M1", "G0", "G1"), "E2": ("M0", "M1", "G0", "G1"), "E3": ("M1", "G1")}
 SETS = [
     (RESULTS, EXPECTED, 34430),
     (COMPILED, {"E1": ("TM_structural",), "E2": ("TM_structural",)}, 6886),
     (ABLATION, {"E1": ("M1", "G1", "G1e"), "E2": ("M1", "G1", "G1e")}, 20658),
+    (COMPILED_DAG, {"E1": ("TG_structural", "TGF_structural"), "E2": ("TG_structural", "TGF_structural")}, 13772),
+    (NO_EDGES, {"E1": ("G1e",), "E2": ("G1e",)}, 6886),
 ]
 
 

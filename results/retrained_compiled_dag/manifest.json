@@ -1,0 +1,9 @@
+{
+  "description": "Compiled-DAG Graph+MLP models retrained on the whole outer-training partition: seed predictions, medians and error metrics.",
+  "script": "experiments/compiled_input/retrain_compiled_dag.py",
+  "cells": 60,
+  "files": {
+    "metrics.csv": "51fd16d83e13fd26f9d57c6cc9f3dbf38e909c8bfbf267194e8e1492b6852b7e",
+    "predictions.csv": "1b9b7b46d09ec2cb65b0ca81cb6c3c920d614cf5fbf7c078370e387e87b713dd"
+  }
+}

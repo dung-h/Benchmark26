@@ -2,7 +2,7 @@
 
 This experiment asks whether the dependency edges of a circuit help the Graph+MLP estimator predict QPU runtime. In this data and architecture we did not detect a benefit from the edges. When test and training circuits can share a group (E2), the graph model's lead over the MLP remains after the edges are removed. When the test groups are unseen (E1), none of the comparisons separates the models, which does not show that the models are equivalent.
 
-The experiment is separate from the main benchmark. Its design was written down in [`experiments/graph_ablation/PROTOCOL.md`](../experiments/graph_ablation/PROTOCOL.md) before any model was trained. It uses the same 3,443 observations and 203 circuit groups as the main benchmark.
+The paper compares the graph model with and without edges under the procedure of the main benchmark; those numbers are in [the section below](#the-comparison-reported-in-the-paper). The experiment described on the rest of this page is separate from the main benchmark. Its design was written down in [`experiments/graph_ablation/PROTOCOL.md`](../experiments/graph_ablation/PROTOCOL.md) before any model was trained. It uses the same 3,443 observations and 203 circuit groups as the main benchmark.
 
 This page has two parts. Part 1 explains what was tested and what the results show. Part 2 shows how to rerun the analysis and check the numbers.
 
@@ -30,7 +30,7 @@ Two properties of the controls matter when you read the results:
 - **Graph without edges still sees operation order.** Each node carries its position in the circuit as a feature, so removing edges does not hide the order of operations.
 - **Graph without edges does not have the same effective capacity.** It has the same 842,057 parameters as the Graph model. Without edges, however, the attention weights in each layer take no part in the computation, and a check on one training batch showed zero gradient for them. The model then behaves like one network applied to each operation separately, followed by averaging.
 
-All four models are trained from scratch in the same way. They use Adam, a batch of 32, and at most 500 epochs, and they keep the checkpoint with the lowest validation error. `PROTOCOL.md` has the details. The MLP and Graph models are retrained for this experiment, so every comparison happens inside one run. Do not compare these numbers with the tables in the paper. The paper reports the graph model with and without edges retrained on the whole training partition; those numbers are in [the section below](#retrained-on-the-whole-training-partition).
+All four models are trained from scratch in the same way. They use Adam, a batch of 32, and at most 500 epochs, and they keep the checkpoint with the lowest validation error. `PROTOCOL.md` has the details. The MLP and Graph models are retrained for this experiment, so every comparison happens inside one run. Do not compare these numbers with the tables in the paper.
 
 ### How the results are measured
 
@@ -69,9 +69,18 @@ What the table shows:
 
 Per-source values are in `results/graph_ablation/summary.json`. QPack has only 6 groups, so its values are descriptive.
 
-### Retrained on the whole training partition
+### The comparison reported in the paper
 
-The paper's comparison of the graph model with and without edges uses these models. Each network is trained again on all four inner folds for the number of epochs found above (`experiments/qpu/retrain_graph_ablation.py`). Predictions and metrics are in [`results/retrained_graph_ablation/`](../results/retrained_graph_ablation/). The group intervals above belong to the first set of models and were not recomputed for these.
+The paper compares Graph+MLP + shots with the same model without edges. Both are trained as in the main benchmark: the epoch is chosen on inner fold 0 after fitting inner folds 1–3 for 500 epochs, and the network is then trained anew on the whole training partition (`experiments/qpu/retrain_graph_no_edges.py`). The model with edges is `G1` in [`results/retrained_neural/`](../results/retrained_neural/); the model without edges is in [`results/retrained_graph_no_edges/`](../results/retrained_graph_no_edges/).
+
+| Setting | Graph | Graph without edges |
+| --- | ---: | ---: |
+| E1 (unseen groups) | 0.7788 | 0.7763 |
+| E2 (shared groups) | 0.5282 | 0.4966 |
+
+### Ablation models retrained on the whole training partition
+
+These are the models of this experiment, not the models in the paper. Each network is trained again on all four inner folds for the number of epochs selected in this experiment (`experiments/qpu/retrain_graph_ablation.py`). Predictions and metrics are in [`results/retrained_graph_ablation/`](../results/retrained_graph_ablation/). The group intervals above belong to the first set of models and were not recomputed for these.
 
 | Setting | MLP | Graph | Graph without edges |
 | --- | ---: | ---: | ---: |
@@ -83,7 +92,7 @@ Graph models do not train identically twice on a GPU, so rerunning a graph cell 
 ### Limits
 
 - The results cover one architecture, one node-feature schema, and the E1 and E2 settings. E3, the held-out-backend setting, was not run.
-- The data sources define runtime differently, so the results apply to this dataset and design.
+- The results apply to this dataset and design.
 - The results do not show that edges are useless for graph models in general.
 
 ## Part 2. Rerun and verify
@@ -116,7 +125,7 @@ python experiments/graph_ablation/analyze.py --output "$B26_RUN_DIR/analysis/gra
     --export-groups "$B26_RUN_DIR/analysis/group_errors.csv"
 ```
 
-`analyze.py` refuses to run unless all 120 training runs are complete and the safety check passed. It also expects `analysis_lock.json` and `ablation_lock.json` in the run directory. No script in this repository writes them. The original operator wrote them before training and before analysis, and they record:
+`analyze.py` refuses to run unless all 120 training runs are complete and the safety check passed. It also expects `analysis_lock.json` and `ablation_lock.json` in the run directory. No script in this repository writes them. In the original run they were written before training and before analysis, and they record:
 
 - the hash of the protocol;
 - the hash of the run manifest;
