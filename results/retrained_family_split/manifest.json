@@ -1,0 +1,10 @@
+{
+  "description": "Family-withheld split (E4), 13 held-out cases: neural models retrained on the whole outer-training partition (seed predictions and medians), the Qonductor model and the training median (baselines.csv), the case of each test run (cases.csv) and error metrics.",
+  "cells": 156,
+  "files": {
+    "baselines.csv": "22b0d5e8a13061bf5f4ee593dc54cb26c835c0b21abec8d7bef72107e42f6bda",
+    "cases.csv": "6e4be105af7005c5df08bb8c9efa7fbf8c6c031bbe074f86af714153bd34a83f",
+    "metrics.csv": "576104f32632e028de3db80f9b8f436e47f71791788507d638452abe99f85158",
+    "predictions.csv": "5996298192a88aeb4936b0d6e7c855f1a122cf9aad376d1eac0a64188c6a75a6"
+  }
+}

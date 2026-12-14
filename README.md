@@ -12,20 +12,22 @@ The predictions of the Qonductor model and the training median are in `benchmark
 
 ## Names in the paper and in this repository
 
-The files use short codes for the three evaluation splits of the paper:
+The files use short codes for the four evaluation splits of the paper:
 
 | In the paper | In this repository |
 | --- | --- |
 | Random split | `E2` |
 | Unseen-circuit split | `E1` |
 | Unseen-backend split | `E3` |
+| Family-withheld split | `E4` |
 
-The neural errors in the paper come from models retrained on the whole outer-training partition. Each folder of predictions holds the three seed predictions, their medians and the error metrics.
+The main neural errors in the paper come from models whose learning rate, weight decay and batch size were chosen on inner folds of each outer training partition and which were then retrained on the whole partition ([tuned training settings](docs/TUNED_NEURAL.md)). The experiments on graph edges, compiled inputs and simulator pretraining use a default configuration (learning rate 5×10⁻⁴, weight decay 10⁻⁴, batch size 32) and compare models trained that way. Each folder of predictions holds the three seed predictions, their medians and the error metrics.
 
 | Model in the paper | Code | Retraining script | Predictions |
 | --- | --- | --- | --- |
-| MLP, without and with shots | `M0`, `M1` | `experiments/qpu/retrain_neural.py` | [`results/retrained_neural/`](results/retrained_neural/) |
-| Graph+MLP, without and with shots | `G0`, `G1` | `experiments/qpu/retrain_neural.py` | [`results/retrained_neural/`](results/retrained_neural/) |
+| MLP, without and with shots | `M0`, `M1` | `experiments/qpu/tune_neural.py` | [`results/tuned_neural/`](results/tuned_neural/), [`results/tuned_family_split/`](results/tuned_family_split/) |
+| Graph+MLP, without and with shots | `G0`, `G1` | `experiments/qpu/tune_neural.py` | [`results/tuned_neural/`](results/tuned_neural/), [`results/tuned_family_split/`](results/tuned_family_split/) |
+| The same four models, default configuration | `M0`–`G1` | `experiments/qpu/retrain_neural.py` | [`results/retrained_neural/`](results/retrained_neural/) |
 | Graph+MLP with shots, without edges | `G1e` | `experiments/qpu/retrain_graph_no_edges.py` | [`results/retrained_graph_no_edges/`](results/retrained_graph_no_edges/) |
 | Compiled-feature MLP | `TM_structural` | `experiments/compiled_input/retrain_structural_mlp.py` | [`results/retrained_compiled_mlp/`](results/retrained_compiled_mlp/) |
 | Compiled-DAG Graph+MLP, without and with global features | `TG_structural`, `TGF_structural` | `experiments/compiled_input/retrain_compiled_dag.py` | [`results/retrained_compiled_dag/`](results/retrained_compiled_dag/) |
@@ -36,13 +38,15 @@ The neural errors in the paper come from models retrained on the whole outer-tra
 
 | Paper content | Source in this repository |
 | --- | --- |
-| Overall, per-source and per-backend errors; correlations | Neural models: `results/retrained_neural/`; Qonductor model and training median: study bundle; analytical estimates: study bundle |
+| Overall, per-source and per-backend errors; correlations | Neural models: `results/tuned_neural/`; Qonductor model and training median: study bundle; analytical estimates: study bundle |
 | Prediction time (table and accuracy–time figure) | `results/prediction_latency/`, `results/ready_analytical_latency/` |
 | Scholten-style estimate | `results/scholten/` |
 | Model family chosen by the Qonductor procedure | `results/qonductor_selection/` |
-| Graph model without edges | `results/retrained_graph_no_edges/` (with edges: `results/retrained_neural/`) |
+| Graph model without edges | `results/retrained_graph_no_edges/` (with edges, same default configuration: `results/retrained_neural/`) |
 | Graph ablation (separate experiment) | `results/graph_ablation/` (with intervals), `results/retrained_graph_ablation/` |
 | Exploratory compiled-circuit inputs | `results/compiled_input/`; retrained models: `results/retrained_compiled_mlp/`, `results/retrained_compiled_dag/` |
+| Family-withheld split | `results/tuned_family_split/`; see [this page](docs/TUNED_NEURAL.md) (default configuration: `results/retrained_family_split/`) |
+| Simulator pretraining | `results/retrained_pretraining/`; see [this page](docs/FAMILY_SPLIT_AND_PRETRAINING.md) |
 
 The repository also contains material that the paper does not report: bootstrap intervals for paired comparisons and latencies, and the NoTaDS and HyperQ duration estimators in `experiments/analytical/`.
 
@@ -53,7 +57,7 @@ python3 -m pip install -e ".[test]"   # NumPy is required by the next command
 make check
 ```
 
-`make check` recomputes the published statistics from the files in `results/`: the prediction-latency intervals (30,000 bootstrap draws) and the graph-ablation group-balanced errors and comparisons, and checks the retrained neural predictions. It also parses every Python and protocol file and verifies the SHA-256 chain of the frozen files in `protocols/`. It needs no private data and takes a few seconds.
+`make check` recomputes the published statistics from the files in `results/`: the prediction-latency intervals (30,000 bootstrap draws) and the graph-ablation group-balanced errors and comparisons, and checks the retrained and tuned neural predictions. It also parses every Python and protocol file and verifies the SHA-256 chain of the frozen files in `protocols/`. It needs no private data and takes a few seconds.
 
 Next steps:
 

@@ -1,21 +1,21 @@
 # Neural models with compiled-circuit inputs
 
-Neural runtime models given the compiled circuit had lower point group-balanced mean absolute error (GB-MAE) than the logical-circuit models when test and training circuits could share a group (E2). On held-out groups (E1), with every model retrained on the whole training partition, they are level with Graph+MLP + shots. The study does not show that compilation causes a difference, because the compiled-input models also use different training code and shot encoding. Treat every comparison here as exploratory.
+Neural runtime models given the compiled circuit had a lower group-balanced mean absolute error (GB-MAE) than the logical-circuit models when test and training circuits could share a group (E2). On held-out groups (E1), with every model retrained on the whole training partition, they are level with Graph+MLP + shots. The study does not show that compilation causes a difference, because the compiled-input models also use different training code and shot encoding. Treat every comparison here as exploratory.
 
 The study uses the same 3,443 observations in 203 circuit-structure groups as the main benchmark, with the original E1 (held-out groups) and E2 (random observations) splits. It adapts the Ma–Li models. It is inspired by [Azizov et al.](https://arxiv.org/abs/2609.12980), who predict simulator time, and it does not reproduce that study. All models start from fresh initialization, so these are not transfer-learning results.
 
 ## Methods
 
-The file and column names use short codes, listed here.
+The file and column names use short codes, listed here. A DAG (directed acyclic graph) has one node per operation of the compiled circuit and one edge per dependency between operations.
 
 | Code | Name | Inputs |
 | --- | --- | --- |
 | `TM_structural` | Compiled-feature MLP | 51 logical + 51 compiled global features, 18 log1p compiled descriptors, log1p shots (121 inputs) |
-| `TG_structural` | Compiled-DAG Graph+MLP | Full physical DAG with the Ma–Li 178-feature node encoding, 51 logical features, log1p shots |
+| `TG_structural` | Compiled-DAG Graph+MLP | DAG of the whole compiled circuit with the Ma–Li 178-feature node encoding, 51 logical features, log1p shots |
 | `TGF_structural` | Compiled-DAG + global Graph+MLP | The same DAG with the 121 global inputs |
 | `M1`, `G1`, `R0` | MLP + shots, Graph+MLP + shots, Qonductor | Saved results from the main benchmark |
 
-"Compiled" and "transpiled" mean the same thing here. The study adds no gate-error, readout-error or gate-duration node features. Compiled inputs for Ma–Li and QPack are nominal recompilations. Those for Qonductor are the submitted physical circuits. Backend snapshots are nominal. Each prediction is the median of three seed models (42, 1234, 31415) across five folds, 90 training cells in all.
+"Compiled" and "transpiled" mean the same thing here. The study adds no gate-error, readout-error or gate-duration node features. For Ma–Li and QPack we compiled the circuits again, for the same backend, using the backend description shipped with `qiskit_ibm_runtime` 0.49.0; that description is not dated to the day of the run. For Qonductor the compiled inputs are the circuits that were submitted. Each outer training partition is split into four inner folds: models are fitted on inner folds 1–3 and choose their epoch on inner fold 0 (see [Methodology](METHODOLOGY.md)). Each prediction is the median of three models trained with different seeds (42, 1234, 31415). The first run trained 90 models: three methods, two settings, five outer folds and three seeds.
 
 ## Accuracy
 
@@ -23,7 +23,7 @@ The tables give GB-MAE in seconds, with every group weighted equally (148 Ma–L
 
 ### Numbers reported in the paper
 
-Each neural network is trained again on all four inner folds for the number of epochs selected in the first run below (`experiments/compiled_input/retrain_structural_mlp.py` and `retrain_compiled_dag.py`; `experiments/qpu/retrain_neural.py` for the two logical-circuit models). Predictions are in [`results/retrained_neural/`](../results/retrained_neural/), [`results/retrained_compiled_mlp/`](../results/retrained_compiled_mlp/) and [`results/retrained_compiled_dag/`](../results/retrained_compiled_dag/). The Qonductor row is the same in both tables.
+All neural networks in this table, including the logical-circuit models MLP + shots and Graph+MLP + shots, use the default configuration (learning rate 5×10⁻⁴, weight decay 10⁻⁴, batch size 32), not the tuned settings of the main neural results. Each neural network is trained again on all four inner folds for the number of epochs selected in the first run below (`experiments/compiled_input/retrain_structural_mlp.py` and `retrain_compiled_dag.py`; `experiments/qpu/retrain_neural.py` for the two logical-circuit models). Predictions are in [`results/retrained_neural/`](../results/retrained_neural/), [`results/retrained_compiled_mlp/`](../results/retrained_compiled_mlp/) and [`results/retrained_compiled_dag/`](../results/retrained_compiled_dag/). The Qonductor row is the same in both tables.
 
 | Method | E1 | E2 |
 | --- | ---: | ---: |
@@ -49,11 +49,10 @@ The neural models in this table, including `M1` and `G1`, are fitted on inner fo
 | Compiled-DAG Graph+MLP | 0.787098 | 0.518370 |
 | Compiled-DAG + global Graph+MLP | 0.696063 | 0.505408 |
 
-Three limits apply to this first run:
+`contrasts.csv` gives seven comparisons per setting, each with a 99.2857% interval from resampling whole groups. The intervals treat the trained models as fixed. Two points about this run:
 
 - The compiled-DAG + global model has the lowest GB-MAE, but its difference from the compiled-feature MLP has an interval containing zero in both settings. That leaves the value of the DAG branch unresolved; it does not show equivalence.
-- Qonductor keeps the lowest pooled MAE in E1 (0.931825 s). In E1 the compiled-feature MLP has higher error than Qonductor on the Qonductor-source groups.
-- `contrasts.csv` gives the seven comparisons per setting with 99.2857% paired whole-group bootstrap intervals. The intervals condition on the fitted predictions.
+- In E1, Qonductor keeps the lowest MAE when every observation counts equally instead of every group (0.931825 s), and on the Qonductor-source groups the compiled-feature MLP has higher error than Qonductor.
 
 ## Device-ready prediction time
 
@@ -71,10 +70,10 @@ python experiments/compiled_input/verify_ready_prediction.py  # timing summary a
 python experiments/qpu/verify_retrained.py --runs runs.csv    # errors of the retrained models
 ```
 
-These scripts recompute the published summaries from anonymous per-group values. They do not repeat training, checkpoint replay or timing. Rerunning the training scripts needs the study files, the compiled inputs and a GPU; set `B26_ARTIFACTS` and `B26_RUN_DIR`.
+The first two scripts recompute the published summaries from anonymous per-group values in this repository. The third recomputes the errors from the row-level predictions here and `runs.csv` from the [data folder](../README.md). None of them repeats training, checkpoint replay or timing. Rerunning the training scripts needs the study files, the compiled inputs and a GPU; set `B26_ARTIFACTS` and `B26_RUN_DIR`.
 
 ## What was run and what is not included
 
 Two scripts were renamed after the run, and imports were updated to match: `train_compiled_dag.py` was `train_physical_graph_v4.py`, and `build_structural_features.py` was `materialize_structural.py`. The folder was `transpiled_input`. Their logic is unchanged. Names such as `canonical_observation_id` and `structural_features_draft.csv` are spellings inside the saved study files. Labels, circuits, graphs and checkpoints are not in this repository. Row-level predictions are included only for the retrained models.
 
-The first graph cell (E1, fold 0, compiled-DAG Graph+MLP, seed 42) continued from an epoch-11 checkpoint imported across cache and runner versions; `cells.csv` marks it. For the first run it was not rerun from scratch. The retrained model of that cell starts from a fresh initialization. A full inference replay from the saved checkpoints matched all 61,974 predictions to within 5.8e-6 s; that replay used private inputs and is not independent retraining.
+The first graph cell (E1, fold 0, compiled-DAG Graph+MLP, seed 42) continued from a model saved after epoch 11 by an earlier version of the training code; `cells.csv` marks it. For the first run it was not rerun from scratch. The retrained model of that cell starts from a fresh initialization. A full inference replay from the saved checkpoints matched all 61,974 predictions to within 5.8e-6 s; that replay used private inputs and is not independent retraining.

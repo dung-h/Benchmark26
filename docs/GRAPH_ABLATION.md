@@ -71,12 +71,14 @@ Per-source values are in `results/graph_ablation/summary.json`. QPack has only 6
 
 ### The comparison reported in the paper
 
-The paper compares Graph+MLP + shots with the same model without edges. Both are trained as in the main benchmark: the epoch is chosen on inner fold 0 after fitting inner folds 1–3 for 500 epochs, and the network is then trained anew on the whole training partition (`experiments/qpu/retrain_graph_no_edges.py`). The model with edges is `G1` in [`results/retrained_neural/`](../results/retrained_neural/); the model without edges is in [`results/retrained_graph_no_edges/`](../results/retrained_graph_no_edges/).
+The paper compares Graph+MLP + shots with the same model without edges. Both use the default configuration of the main benchmark (learning rate 5×10⁻⁴, weight decay 10⁻⁴, batch size 32), not the tuned settings of the main neural results: the epoch is chosen on inner fold 0 after fitting inner folds 1–3 for 500 epochs, and the network is then trained anew on the whole training partition (`experiments/qpu/retrain_graph_no_edges.py`). The model with edges is `G1` in [`results/retrained_neural/`](../results/retrained_neural/); the model without edges is in [`results/retrained_graph_no_edges/`](../results/retrained_graph_no_edges/).
 
 | Setting | Graph | Graph without edges |
 | --- | ---: | ---: |
 | E1 (unseen groups) | 0.7788 | 0.7763 |
 | E2 (shared groups) | 0.5282 | 0.4966 |
+
+Without edges the error is 0.003 s lower in E1 and 0.032 s lower in E2.
 
 ### Ablation models retrained on the whole training partition
 

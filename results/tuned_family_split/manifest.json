@@ -1,0 +1,11 @@
+{
+  "description": "Family-withheld split (E4), 13 held-out cases: neural models trained with the configuration chosen most often in the unseen-circuit split (E1) and the median of its chosen epochs, on the whole outer-training partition (seed predictions and medians), the Qonductor model and the training median (baselines.csv), the case of each test run (cases.csv) and error metrics.",
+  "script": "experiments/qpu/tune_neural.py",
+  "cells": 156,
+  "files": {
+    "baselines.csv": "22b0d5e8a13061bf5f4ee593dc54cb26c835c0b21abec8d7bef72107e42f6bda",
+    "cases.csv": "6e4be105af7005c5df08bb8c9efa7fbf8c6c031bbe074f86af714153bd34a83f",
+    "metrics.csv": "5d8cc4a7fb62db099192cd9f1106b9480785021c8027d89a1c460f1a38825a89",
+    "predictions.csv": "60f226fb58f9cf80f0f1864e1da679c7d575a5113dc4bf51f61d05c07c41025b"
+  }
+}

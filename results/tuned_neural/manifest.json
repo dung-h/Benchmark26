@@ -1,0 +1,10 @@
+{
+  "description": "Neural models with learning rate, weight decay and batch size chosen on four inner folds of each outer training partition, retrained on the whole partition for the chosen number of epochs: seed predictions, medians, error metrics and the chosen configuration of every outer fold.",
+  "script": "experiments/qpu/tune_neural.py",
+  "cells": 180,
+  "files": {
+    "metrics.csv": "9b5869c7fe737e8ff3210aa0a08b3b5c05e930d2884d01b6fcfc5300001fd44b",
+    "predictions.csv": "af2c3c06074534990d8f43086d3ba6a29f11f006e43c2814d54382fbc0b30702",
+    "selected_configurations.csv": "90c0f887ee59935b72fef3a8ecea160fbd73e34207c1c682af68b239ad817911"
+  }
+}

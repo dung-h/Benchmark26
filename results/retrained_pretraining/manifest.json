@@ -1,0 +1,8 @@
+{
+  "description": "MLP and Graph+MLP without shot count and with T1 and T2 masked, trained from scratch (M-S, G-S) or after pretraining on simulator runtimes (M-P, G-P), each retrained on the whole outer-training partition: seed predictions, medians and error metrics.",
+  "cells": 120,
+  "files": {
+    "metrics.csv": "22199e7080b14891ee0a2d602f5f7ce0bcb67ee0759d8f36dafc4b6df94c08fc",
+    "predictions.csv": "b0fa934050c8cc4da04d2bfc1d73422c024155ab052506380f47cb2ee8c392f8"
+  }
+}

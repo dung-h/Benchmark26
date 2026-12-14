@@ -4,7 +4,7 @@ PYTHON ?= python3
 
 help:
 	@echo "make setup               install the package with test dependencies"
-	@echo "make check               syntax, protocol hash chain and included results (latency, ready-input timing, graph ablation, retrained neural predictions)"
+	@echo "make check               syntax, protocol hash chain and included results (latency, ready-input timing, graph ablation, retrained and tuned neural predictions)"
 	@echo "make check-study-inputs  as 'check', and fail if the external study bundle is missing"
 	@echo "make test                unit tests"
 	@echo "make smoke               synthetic split-fit-evaluate-report example in work/smoke"
