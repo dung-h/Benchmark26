@@ -57,6 +57,5 @@
     }
   },
   "status": "current",
-  "supersedes_method_fidelity": "method-fidelity-registry-v1",
-  "wave4_five_fold_training_allowed": false
+  "supersedes_method_fidelity": "method-fidelity-registry-v1"
 }

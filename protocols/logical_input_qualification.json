@@ -1,5 +1,5 @@
 {
-  "contract_id": "logical-input-review",
+  "contract_id": "logical-input-qualification",
   "status": "preparation_only",
   "training_allowed": false,
   "preparation_status": "prepared_and_validated; see artifacts/real_qpu/logical_inputs/validation.json",
@@ -16,7 +16,7 @@
   },
   "replaces_existing_results_or_splits": false,
   "inputs": {
-    "feature_contract": {"path": "benchmark_v1/protocol/mali_full_features.json", "sha256": "01fe434f69102e6afe4e2b7c09e8c1bfd966d2abee28dfd915c3cefdb95cadb7"},
+    "feature_contract": {"path": "benchmark_v1/protocol/mali_full_features.json", "sha256": "3b0f9c51fdf27380f76162ee3a931f26d71c00ce6d2c4c3ef6c1ae4d12dabfc1"},
     "feature_encoder": {"path": "benchmark_v1/scripts/mali_full_features.py", "sha256": "7aacb91d57b4efed1cc0c7d5314633bf81fd475a5e4c1b0c904065dde33735d1"},
     "width_contract": {"path": "benchmark_v1/protocol/qonductor_logical_recovery.json", "sha256": "10f20a32a37bbba0f9d0dcdd5089cffc2e7ee45a9177dc9e99ac2dced96a52ef"},
     "recovery_manifest": {"path": "artifacts/real_qpu/logical_recovery/manifest.json", "sha256": "8cbc5340a9bf90b0892a382ff177029c369c2de38f32c91e63dbb98dc7faa684"},

@@ -281,9 +281,6 @@
     "root": "artifacts/real_qpu/mali_full_features",
     "required": ["method_cards.json", "input_manifest.json", "feature_dictionary.json", "feature_status_ledger.csv", "fold_seed_manifests.json", "oof_attempts.csv", "per_seed_predictions.csv", "metrics.csv", "source_metrics.csv", "paired_intersections.csv", "README.md"],
     "raw_width_and_stage_recorded_per_row": true,
-    "checkpoint_publication": "Optional content-hash-pinned external assets; exclude caches/canary/polling scratch from public allowlist.",
-    "historical_artifacts_mutated": false,
-    "CURRENT_mutated": false,
-    "commit_push_allowed": false
+    "checkpoint_publication": "Optional content-hash-pinned external assets; caches and intermediate files are not published."
   }
 }

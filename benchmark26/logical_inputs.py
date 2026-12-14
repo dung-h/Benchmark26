@@ -22,7 +22,7 @@ QPACK = ARTIFACTS / "benchmark_v1/qpack_mcp_structural_reconstruction_20260927/q
 RECOVERY = ARTIFACTS / "real_qpu/logical_recovery/recovery_rows.csv"
 CANDIDATES = ARTIFACTS / "real_qpu/logical_recovery/candidate_recipe_manifest.json"
 REGISTRY = ARTIFACTS / "benchmark_v3/recovery_real_qpu_20260929_v3/c133_snapshot_registry_v3.csv"
-CONTRACT = PROTOCOLS / "logical_input_review.json"
+CONTRACT = PROTOCOLS / "logical_input_qualification.json"
 
 
 def digest(data: bytes) -> str:

@@ -8,7 +8,7 @@
   "method_contracts": {
     "mali": {
       "path": "benchmark_v1/protocol/mali_full_features.json",
-      "sha256": "01fe434f69102e6afe4e2b7c09e8c1bfd966d2abee28dfd915c3cefdb95cadb7"
+      "sha256": "3b0f9c51fdf27380f76162ee3a931f26d71c00ce6d2c4c3ef6c1ae4d12dabfc1"
     },
     "qonductor": {
       "path": "benchmark_v1/protocol/qonductor_native_features.json",
@@ -16,7 +16,7 @@
     },
     "simulator_ports": {
       "path": "benchmark_v1/protocol/simulator_estimator_ports.json",
-      "sha256": "6e40f10a1abb9887e99966c2e8e146fc16af4a3fa0c1fd3131373e66985e3d73"
+      "sha256": "90e42ab5bc9b972a46cc95d8ec87a8a268bc556a14898c1c4272926c884919e9"
     },
     "findings": {
       "path": "benchmark_v1/protocol/analytical_findings.json",
@@ -28,6 +28,7 @@
       "child_contract": "simulator_ports",
       "original_sha256": "379e2f5d1e7b3cb3ebc16a552dc416164a4a31a31a039b585490f1edb05410d6",
       "corrected_sha256": "6e40f10a1abb9887e99966c2e8e146fc16af4a3fa0c1fd3131373e66985e3d73",
+      "published_sha256": "90e42ab5bc9b972a46cc95d8ec87a8a268bc556a14898c1c4272926c884919e9",
       "decision_path": "benchmark_v1/decisions/SPIRIT_POOLING_CONTRACT_ERRATUM.md",
       "decision_sha256": "cfc47a2d698d504ad2db14355d56044cea2cb514415f50da01a329797ba4c0ab",
       "effect": "Corrects the factual pooling description to the pinned upstream mean+max+sum concatenation; model, inputs, labels, folds, seeds and hyperparameters are unchanged."
@@ -52,7 +53,7 @@
     },
     "current_guard": {
       "path": "benchmark_v1/registry/CURRENT.json",
-      "sha256": "82a3097a9a4dfc608a70de9e3b169937659963c2289bb423f765a2c5eccb04b6"
+      "sha256": "c2c1f15dcfee70a851865075828ecb502c720d5f5b488f04c0bf1f1676f18396"
     },
     "fidelity_guard": {
       "path": "benchmark_v1/registry/method_fidelity_registry_v2.json",
@@ -667,12 +668,12 @@
       ]
     },
     {
-      "gate": "aggregation_and_review",
+      "gate": "aggregation_and_check",
       "task": "C8/C9/S6",
       "checks": [
         "Full-envelope coverage plus identical-row intersections, source metrics and source-balanced macro; secondsR2 separate from log metrics.",
         "Paired clustered bootstrap direct point estimate separate from bootstrap mean; exploratory design disclosed.",
-        "Independent S6 scientific review before allowlisted C10 export. No self-signed builder review."
+        "Independent S6 scientific and numerical check before the C10 export of the published files."
       ]
     }
   ],
@@ -758,7 +759,7 @@
     },
     {
       "id": "S6",
-      "action": "Independent final scientific/numerical review",
+      "action": "Independent final scientific and numerical check",
       "depends_on": [
         "C9"
       ],
@@ -766,27 +767,15 @@
     },
     {
       "id": "C10",
-      "action": "Allowlisted export and clean-clone reproduction",
+      "action": "Export of the published files and reproduction from a clean clone",
       "depends_on": [
         "S6"
       ],
       "parallel_lane": "main"
     }
   ],
-  "permissions": {
-    "modify_historical_outputs": false,
-    "modify_canonical_or_splits": false,
-    "modify_CURRENT_or_fidelity_registry": false,
-    "new_simulator_measurements": false,
-    "live_qpu": false,
-    "v4_training": false,
-    "delete_local_history": false,
-    "commit_or_push": false
-  },
   "outputs": {
     "primary_reader": "Two maintained tables: unified archivedQPU on8767 attempts and simulator comparisons withinidentical fixedenginecontexts.",
-    "public_naming": "Semantic version-free method/domain paths; scientific versions/seeds/commits inmetadata.",
-    "scratch": "Implementationcanaries/checkpointpolling/caches stayoutsidepublicallowlist; scientificallynecessaryfailurereceiptsandregressiontests retained.",
     "reproduction": "Separately identify table replay, source/feature reconstruction and fullGPUrefit; externalarchives/checkpoints are pinnedoptionaldownloads, not claimedbundled."
   }
 }

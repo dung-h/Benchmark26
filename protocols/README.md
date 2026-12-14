@@ -8,7 +8,7 @@ These files are the contracts of the original study. Local paths and workflow no
 | `mali_full_features.json` | Ma–Li global and graph features (method contract) |
 | `qonductor_native_features.json` | Qonductor feature materialization (method contract) |
 | `simulator_estimator_ports.json`, `analytical_findings.json` | Remaining method contracts pinned by the execution contract |
-| `qualified_logical_benchmark.json`, `logical_input_review.json` | Logical-input qualification |
+| `qualified_logical_benchmark.json`, `logical_input_qualification.json` | Logical-input qualification |
 | `circuit_representation_v3.json`, `snapshot_policy_v3.json` | Circuit representation and backend snapshot policy |
 | `registry/` | Seed registry and registry guards pinned by the execution contract |
 | `reference_code/` | Two programs checked by hash: the compiled-representation materializer used by Qonductor feature extraction (pinned by `qonductor_native_features.json`) and the fold-0 validator of the regression runs (pinned by a receipt in the study bundle) |
