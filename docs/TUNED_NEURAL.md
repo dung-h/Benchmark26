@@ -34,6 +34,8 @@ GB-MAE in seconds (lower is better):
 | Graph+MLP + shots | 0.541 | 0.805 | 0.946 | 11.188 |
 | Qonductor model | 0.638 | 0.797 | 0.867 | 1.206 |
 
+The unseen-backend split (`E3`) has only the models with shots. The Qonductor model is shown for reference: its `E1`–`E3` predictions are in the study files of the data folder (see the [README](../README.md)), its `E4` predictions in `results/tuned_family_split/baselines.csv`.
+
 ## Rerun and check
 
 `experiments/qpu/tune_neural.py` runs the procedure in four stages: `rounds` (inner training, the expensive part), `select` (chooses the configuration from the saved curves, no GPU), `refit` (final training) and `family` (`E4`). Run it with `--help` for the options; it needs the study files from the data folder and a GPU. The `family` stage also needs the three tables that define the family-withheld cases and their inner folds (`E4_outer.csv`, `E4_inner.csv`, `family_map.csv`), which are not part of this repository or the data folder; `results/tuned_family_split/cases.csv` gives the held-out case of every test run.
