@@ -26,6 +26,7 @@ PRETRAINING = ROOT / "results/retrained_pretraining"
 FAMILY = ROOT / "results/retrained_family_split"
 TUNED = ROOT / "results/tuned_neural"
 TUNED_FAMILY = ROOT / "results/tuned_family_split"
+INPUT_CONTROLS = ROOT / "results/retrained_input_controls"
 SEEDS = (42, 1234, 31415)
 EXPECTED = {"E1": ("M0", "M1", "G0", "G1"), "E2": ("M0", "M1", "G0", "G1"), "E3": ("M1", "G1")}
 PRETRAINED = ("M-S", "M-P", "G-S", "G-P")
@@ -40,6 +41,7 @@ SETS = [
     (FAMILY, {"E4": ("M0", "M1", "G0", "G1")}, 13572, 3393, {"E4": ("R0", "C0")}),
     (TUNED, EXPECTED, 34430, 3443, {}),
     (TUNED_FAMILY, {"E4": ("M0", "M1", "G0", "G1")}, 13572, 3393, {"E4": ("R0", "C0")}),
+    (INPUT_CONTROLS, {"E1": ("M1_backend", "M1_log", "TM_backend", "TM_backend_compiled")}, 13772, 3443, {}),
 ]
 
 

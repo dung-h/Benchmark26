@@ -59,12 +59,12 @@ These commands read the bundle and write only to the path given (or, for `valida
 
 ```bash
 python3 scripts/check_setup.py --require-study-inputs
-python3 experiments/qpu/validate_splits.py --receipt /tmp/b26/split_validation.json
-python3 experiments/qpu/verify_dataset_from_sources.py --output /tmp/b26/dataset_from_sources
-python3 experiments/qpu/replay_statistics.py --receipt /tmp/b26/statistics.json
+python3 experiments/qpu/validate_splits.py --receipt work/split_validation.json
+python3 experiments/qpu/verify_dataset_from_sources.py --output work/dataset_from_sources
+python3 experiments/qpu/replay_statistics.py --receipt work/statistics.json
 python3 experiments/analytical/validate_portable.py
 python3 experiments/qpu/train_neural.py --stage preflight --evaluation E1
-python3 experiments/qpu/validate_completed.py --output /tmp/b26/validation   # add --replay-all for GPU inference replay
+python3 experiments/qpu/validate_completed.py --output work/validation   # add --replay-all for GPU inference replay
 ```
 
 | Command | Recomputes |

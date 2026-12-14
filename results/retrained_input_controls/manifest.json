@@ -1,0 +1,8 @@
+{
+  "description": "Unseen-circuit split (E1): the MLP with shots given a backend indicator or log(1+s) shots, and two MLPs given the logical features, a backend indicator and log(1+s), without and with the 69 compiled-circuit values; default configuration, retrained on the whole outer-training partition (seed predictions, medians and error metrics).",
+  "cells": 60,
+  "files": {
+    "metrics.csv": "6838e86dec846bd8d6f2fec45f3760c1fc13a663ca531d87f651a1d0450fba47",
+    "predictions.csv": "aec6a72ac2caae47ef68173960bc808f3edc5f84f75c34b9252fd7be9ff86b21"
+  }
+}

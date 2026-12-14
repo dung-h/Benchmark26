@@ -44,7 +44,7 @@ The main neural errors in the paper come from models whose learning rate, weight
 | Model family chosen by the Qonductor procedure | `results/qonductor_selection/` |
 | Graph model without edges | `results/retrained_graph_no_edges/` (with edges, same default configuration: `results/retrained_neural/`) |
 | Graph ablation (separate experiment) | `results/graph_ablation/` (with intervals), `results/retrained_graph_ablation/` |
-| Exploratory compiled-circuit inputs | `results/compiled_input/`; retrained models: `results/retrained_compiled_mlp/`, `results/retrained_compiled_dag/` |
+| Exploratory compiled-circuit inputs | `results/compiled_input/`; retrained models: `results/retrained_compiled_mlp/`, `results/retrained_compiled_dag/`; backend indicator and shot scale: `results/retrained_input_controls/` |
 | Family-withheld split | `results/tuned_family_split/`; see [this page](docs/TUNED_NEURAL.md) (default configuration: `results/retrained_family_split/`) |
 | Simulator pretraining | `results/retrained_pretraining/`; see [this page](docs/FAMILY_SPLIT_AND_PRETRAINING.md) |
 

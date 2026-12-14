@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Extract fixed analytical scalars from identity-pinned saved native DAGs.
 
-No targets are opened by this module. It reuses the frozen graph kernel and
-Target duration lookup already reviewed in postfreeze_notads_hyperq_track_a_v1.
+No targets are opened by this module. It reuses the frozen graph kernel and the
+target-duration lookup of the earlier NoTaDS and HyperQ duration study.
 """
 
 from __future__ import annotations

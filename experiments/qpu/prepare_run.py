@@ -84,7 +84,7 @@ def main() -> int:
             print("  " + p, file=sys.stderr)
         return 1
     current = current_code_hashes(lock)
-    # Some files named in the original lock are internal process steps and are not distributed.
+    # Some files named in the original lock are not distributed with this repository.
     not_distributed = sorted(k for k, v in current.items() if v is None)
     if RUN_MANIFEST.is_file():
         remaining = run_manifest_problems(lock, current)

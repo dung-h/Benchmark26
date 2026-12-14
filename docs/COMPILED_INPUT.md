@@ -54,6 +54,20 @@ The neural models in this table, including `M1` and `G1`, are fitted on inner fo
 - The compiled-DAG + global model has the lowest GB-MAE, but its difference from the compiled-feature MLP has an interval containing zero in both settings. That leaves the value of the DAG branch unresolved; it does not show equivalence.
 - In E1, Qonductor keeps the lowest MAE when every observation counts equally instead of every group (0.931825 s), and on the Qonductor-source groups the compiled-feature MLP has higher error than Qonductor.
 
+## Backend indicator and shot scale
+
+A compiled circuit also identifies the backend it was compiled for. Four further MLPs on the unseen-circuit split (`E1`) separate this from the compiled values and from the shot scale. All use the default configuration and are retrained on the whole outer-training partition with the three seeds; the files are in [`results/retrained_input_controls/`](../results/retrained_input_controls/).
+
+| Code | Inputs | GB-MAE (s) |
+| --- | --- | ---: |
+| `M1` (in `results/retrained_neural/`) | Logical features, raw shot count | 0.829 |
+| `M1_backend` | As `M1`, plus one indicator per backend | 0.690 |
+| `M1_log` | As `M1`, with log(1+s) instead of the raw shot count | 0.853 |
+| `TM_backend` | Logical features, one indicator per backend, log(1+s) | 0.716 |
+| `TM_backend_compiled` | As `TM_backend`, plus the 69 compiled-circuit values | 0.739 |
+
+The backend indicator lowers the error of the MLP with shots by 0.14 s, whereas log(1+s) does not lower it. Once the backend is given, the compiled values do not lower the error.
+
 ## Device-ready prediction time
 
 The clock starts with normalized inputs already on the GPU and stops after the CPU median of three seed predictions. It excludes parsing, compilation, feature extraction, normalization, input transfer and model loading, so it is not the latency from a logical circuit to a prediction. It cannot be compared with the timings in [PREDICTION_LATENCY.md](PREDICTION_LATENCY.md).
@@ -77,3 +91,5 @@ The first two scripts recompute the published summaries from anonymous per-group
 Two scripts were renamed after the run, and imports were updated to match: `train_compiled_dag.py` was `train_physical_graph_v4.py`, and `build_structural_features.py` was `materialize_structural.py`. The folder was `transpiled_input`. Their logic is unchanged. Names such as `canonical_observation_id` and `structural_features_draft.csv` are spellings inside the saved study files. Labels, circuits, graphs and checkpoints are not in this repository. Row-level predictions are included only for the retrained models.
 
 The first graph cell (E1, fold 0, compiled-DAG Graph+MLP, seed 42) continued from a model saved after epoch 11 by an earlier version of the training code; `cells.csv` marks it. For the first run it was not rerun from scratch. The retrained model of that cell starts from a fresh initialization. A full inference replay from the saved checkpoints matched all 61,974 predictions to within 5.8e-6 s; that replay used private inputs and is not independent retraining.
+
+The four models of the backend-indicator check were trained with the study's own training code, which is not in this repository. Their predictions can be checked against the public runtimes with `python experiments/qpu/verify_retrained.py --runs runs.csv`.

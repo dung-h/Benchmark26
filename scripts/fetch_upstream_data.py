@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch pinned original files for review; never build features or run circuits."""
+"""Fetch pinned original files for inspection; never build features or run circuits."""
 
 import argparse
 import hashlib
@@ -52,10 +52,10 @@ def main():
             )
         )
         return
-    # Refuse destinations inside the scientific/review checkout.
+    # Refuse destinations inside this repository checkout.
     destination = args.destination.resolve()
     if destination == ROOT or ROOT in destination.parents:
-        parser.error("Choose a destination outside the review checkout")
+        parser.error("Choose a destination outside this repository checkout")
     records = []
     for a in assets:
         relative = Path(a["path"])

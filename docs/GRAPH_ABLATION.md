@@ -144,7 +144,7 @@ The original run is private and is not distributed.
 
 ```bash
 export B26_RUN_DIR=/path/to/finished/graph_ablation_run
-python experiments/graph_ablation/replay_checkpoints.py --output /tmp/replay.json
+python experiments/graph_ablation/replay_checkpoints.py --output work/replay.json
 ```
 
 The script writes nothing into the run directory. `PROTOCOL.md` is identical to the locked protocol.

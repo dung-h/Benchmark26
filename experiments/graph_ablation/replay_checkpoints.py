@@ -12,7 +12,7 @@ saved predictions up to floating-point noise.
 Needs the study files (`B26_ARTIFACTS`), the pinned Ma–Li checkout
 (`B26_MALI_SOURCE`), `B26_RUN_DIR` set to the finished run, PyTorch and a CUDA GPU.
 
-    python experiments/graph_ablation/replay_checkpoints.py --output /tmp/replay.json
+    python experiments/graph_ablation/replay_checkpoints.py --output work/replay.json
 """
 
 from __future__ import annotations
