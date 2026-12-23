@@ -5,10 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "benchmark26"
 version = "0.4.1"
-description = "Code and aggregate results for comparing QPU runtime estimators on 3,443 archived observations"
+description = "Code and predictions for comparing QPU runtime estimators on 3,443 archived observations"
 readme = "README.md"
 license = { text = "MIT" }
-requires-python = ">=3.10"
+requires-python = ">=3.10,<3.13"
 authors = [{ name = "Dung Hoang" }]
 keywords = ["quantum computing", "runtime estimation", "benchmark", "reproducibility"]
 classifiers = [
@@ -17,13 +17,14 @@ classifiers = [
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
 ]
+# Versions tested together.
 dependencies = [
-  "numpy>=1.24",
-  "scikit-learn>=1.3",
+  "numpy==1.26.4",
+  "scikit-learn==1.3.2",
   "threadpoolctl>=3",
-  "qiskit>=0.25",
-  "torch>=2.0",
-  "torch-geometric>=2.4",
+  "qiskit==1.4.2",
+  "torch==2.7.1",
+  "torch-geometric==2.6.1",
 ]
 
 [project.urls]

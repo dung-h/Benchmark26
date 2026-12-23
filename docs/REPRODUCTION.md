@@ -4,11 +4,15 @@ The steps go from the published data to the result tables. After steps 1 and 2, 
 
 ## 1. Install
 
+Use Python 3.10 to 3.12 and an empty environment. The package versions are fixed to a tested set; the newest PyTorch does not work with this code.
+
 ```bash
+python3.12 -m venv .venv && source .venv/bin/activate
 python3 -m pip install -e .
+python3 -m pip install --no-deps qiskit-ibm-runtime==0.49.0    # backend properties for step 5
 ```
 
-Neural training needs a CUDA GPU with 16 GB of memory.
+Neural training needs a CUDA GPU with 16 GB of memory. If the GPU is newer than the default PyTorch build supports (for example the RTX 50 series), run `python3 -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu128`.
 
 ## 2. Get the data
 
@@ -32,7 +36,7 @@ The scripts read both repositories at the revisions used in the study and stop i
 python3 experiments/run_regression.py --output work/regression
 ```
 
-The model families chosen in the study are in `results/predictions/regression_families.csv`. For the held-out families, the repository gives the regression predictions but no command.
+This takes a few hours on a CPU; `--evals E1` runs one split. The model families chosen in the study are in `results/predictions/regression_families.csv`. For the held-out families, the repository gives the regression predictions but no command.
 
 ## 4. Neural models
 

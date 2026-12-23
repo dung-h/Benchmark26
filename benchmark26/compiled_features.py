@@ -7,6 +7,7 @@ from benchmark26.data import ARTIFACTS, MALI_SOURCE
 import ast
 import csv
 import hashlib
+import importlib.util
 import json
 import math
 import struct
@@ -198,7 +199,10 @@ def snapshot_t1_t2(
     snapshot = registry.get(row["target_snapshot_id"])
     if snapshot is None:
         raise ValueError("unavailable_missing_backend_property:snapshot_id_not_in_registry")
-    path = Path(snapshot["properties_path"])
+    package = importlib.util.find_spec("qiskit_ibm_runtime")
+    if package is None:
+        raise ValueError("unavailable_missing_backend_property:install_qiskit_ibm_runtime")
+    path = Path(package.origin).parent / snapshot["properties_path"].split("/qiskit_ibm_runtime/")[1]
     expected_hash = str(row["target_properties_sha256"])
     if not path.is_file() or sha256_file(path) != expected_hash or snapshot["properties_sha256"] != expected_hash:
         raise ValueError("unavailable_missing_backend_property:properties_hash_mismatch")
