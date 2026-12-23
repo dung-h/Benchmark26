@@ -5,7 +5,7 @@ The procedure scores all candidates of six model families by their mean R2 over 
 refits the best one on the outer training partition and predicts the test rows. The training median
 predicts the median label of the outer training partition.
 
-    python3 experiments/run_regression.py --output work/regression [--evals E1,E2,E3]
+    python3 experiments/train_regression.py --output work/regression [--evals E1,E2,E3]
 
 Finished folds are skipped. `predictions.csv` in the output folder gathers them.
 """

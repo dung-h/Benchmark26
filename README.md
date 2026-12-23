@@ -51,11 +51,11 @@ The files use these codes:
 
 | File in `experiments/` | What it does |
 | --- | --- |
-| `run_regression.py` | Qonductor-based regression and training median |
+| `train_regression.py` | Qonductor-based regression and training median |
 | `tune_neural.py` | MLP and Graph+MLP: configuration search, ten networks per fold, held-out families |
-| `default_configuration.py` | MLP and Graph+MLP with the default configuration, with and without graph edges |
-| `prepare_compiled_inputs.py`, `compiled_models.py` | Models that take the compiled circuit |
-| `analytical.py` | Qiskit, QCRE and Scholten-style estimates |
+| `train_default_neural.py` | MLP and Graph+MLP with the default configuration, with and without graph edges |
+| `prepare_compiled_inputs.py`, `train_compiled_neural.py` | Models that take the compiled circuit |
+| `estimate_analytical.py` | Qiskit, QCRE and Scholten-style estimates |
 | `score_predictions.py` | Errors, correlations and tables for the saved or your own predictions |
 
 The four modules in `benchmark26/` hold what these scripts share: data and splits, neural models, regression models, and compiled-circuit features.

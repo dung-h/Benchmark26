@@ -5,7 +5,7 @@ Qiskit and QCRE: critical-path duration times shots; QCRE leaves out the readout
 shots times compiled layer depth divided by CLOPS (circuit layer operations per second), for the
 backends that report CLOPS. Nothing is fitted.
 
-    python3 experiments/analytical.py --output work/analytical.csv [--runs runs.csv]
+    python3 experiments/estimate_analytical.py --output work/analytical.csv [--runs runs.csv]
 
 With --runs, the median overestimate of the Scholten-style estimate is printed by source and shot count.
 """

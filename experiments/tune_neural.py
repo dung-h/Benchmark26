@@ -111,7 +111,7 @@ class Trainer:
     def __init__(self, torch, activation_checkpointing=True, gpu_cache=True):
         from benchmark26 import neural
 
-        self.tn = neural
+        self.neural = neural
         self.torch = torch
         self.activation_checkpointing = activation_checkpointing
         self.gpu_cache = gpu_cache
@@ -121,11 +121,11 @@ class Trainer:
 
         Checkpointing only trades memory for time; switching it off is about 1.4 times faster.
         """
-        tn, torch = self.tn, self.torch
-        spec = tn.METHODS[treatment]
-        tn.seed_all(seed)
-        model_class, _ = tn.load_pinned_model()
-        model = tn.make_model(
+        neural, torch = self.neural, self.torch
+        spec = neural.METHODS[treatment]
+        neural.seed_all(seed)
+        model_class, _ = neural.load_pinned_model()
+        model = neural.make_model(
             model_class,
             spec["internal"],
             len(transform["global"]["retained_indices"]),
@@ -134,20 +134,20 @@ class Trainer:
         if spec["graph"]:
             model.mask = model.mask.to("cuda:0")
         if spec["shots"]:
-            constructor_rng = tn.capture_rng_state()
-            tn.expand_global_projection(model, torch)
-            tn.restore_rng_state(constructor_rng)
+            constructor_rng = neural.capture_rng_state()
+            neural.expand_global_projection(model, torch)
+            neural.restore_rng_state(constructor_rng)
         model.to("cuda:0")
         return model
 
     def new_cache(self, context, transform, treatment):
         """Feature cache; with gpu_cache its examples are kept on the GPU after the first build."""
-        tn = self.tn
-        budget = tn.CACHE_GIB * 1024**3
+        neural = self.neural
+        budget = neural.CACHE_GIB * 1024**3
         if not self.gpu_cache:
-            return tn.ExampleCache(context, transform, treatment, budget)
+            return neural.ExampleCache(context, transform, treatment, budget)
 
-        class GpuCache(tn.ExampleCache):
+        class GpuCache(neural.ExampleCache):
             def get(self, cid, variant=None):
                 key = (cid, self.treatment)
                 known = key in self.items
@@ -161,18 +161,18 @@ class Trainer:
         return GpuCache(context, transform, treatment, budget)
 
     def node_limit(self, treatment):
-        spec = self.tn.METHODS[treatment]
-        return self.tn.NODE_BUDGET if spec["graph"] else 0
+        spec = self.neural.METHODS[treatment]
+        return self.neural.NODE_BUDGET if spec["graph"] else 0
 
     def train_epoch(self, model, optimizer, cache, ordered, targets, treatment, batch):
         """One pass over the rows in the given order, one optimiser step per `batch` rows.
 
         Returns the sum of the batch losses of the epoch.
         """
-        spec = self.tn.METHODS[treatment]
+        spec = self.neural.METHODS[treatment]
         model.train()
         losses = [
-            self.tn.loss_step(
+            self.neural.loss_step(
                 model, optimizer, ordered[j : j + batch], spec["internal"], self.node_limit(treatment), cache,
                 targets, self.torch,
             )
@@ -184,14 +184,14 @@ class Trainer:
 
     def validate(self, model, cache, context, ids, targets, treatment):
         """MSE, MAE and R^2 pooled over the given rows."""
-        tn, torch = self.tn, self.torch
-        spec = tn.METHODS[treatment]
+        neural, torch = self.neural, self.torch
+        spec = neural.METHODS[treatment]
         model.eval()
         predicted, actual = [], []
         with torch.no_grad():
-            for group in tn.physical_groups(ids, context["ledger"], self.node_limit(treatment), spec["graph"]):
-                payload = tn._batch_to_device([cache.get(c) for c in group], "cuda:0", spec["graph"])
-                predicted.append(tn._prediction(model, payload).reshape(-1).double().cpu())
+            for group in neural.physical_groups(ids, context["ledger"], self.node_limit(treatment), spec["graph"]):
+                payload = neural.batch_to_device([cache.get(c) for c in group], "cuda:0", spec["graph"])
+                predicted.append(neural.model_output(model, payload).reshape(-1).double().cpu())
                 actual.append(torch.tensor([targets[c] for c in group], dtype=torch.float64))
         p, a = torch.cat(predicted), torch.cat(actual)
         sse = float(((p - a) ** 2).sum())
@@ -200,14 +200,14 @@ class Trainer:
 
     def predict(self, model, cache, ids, treatment):
         """Predicted seconds of each row, one row per forward pass."""
-        tn, torch = self.tn, self.torch
-        graph = tn.METHODS[treatment]["graph"]
+        neural, torch = self.neural, self.torch
+        graph = neural.METHODS[treatment]["graph"]
         model.eval()
         out = []
         with torch.no_grad():
             for cid in ids:
-                payload = tn._batch_to_device([cache.get(cid)], "cuda:0", graph)
-                value = float(tn._prediction(model, payload).detach().cpu().reshape(-1)[0])
+                payload = neural.batch_to_device([cache.get(cid)], "cuda:0", graph)
+                value = float(neural.model_output(model, payload).detach().cpu().reshape(-1)[0])
                 if not math.isfinite(value):
                     raise RuntimeError("nonfinite_prediction")
                 out.append(value)
@@ -217,7 +217,7 @@ class Trainer:
         """Row order of an epoch: a permutation seeded by the hash of the key and the epoch number."""
         import numpy as np
 
-        seed = int(self.tn.stable_hash(list(key) + [epoch])[:16], 16)
+        seed = int(self.neural.stable_hash(list(key) + [epoch])[:16], 16)
         return [ids[int(j)] for j in np.random.default_rng(seed).permutation(len(ids))]
 
 
@@ -234,7 +234,7 @@ def run_round(trainer, context, ev, fold, treatment, k, rounds_dir):
     parts = parts_for(context, fold)
     fit_ids, val_ids = parts["inner_cv"][k]
     targets = load_targets(parts["train"])
-    transform = trainer.tn.fit_transform(context, {"fit": fit_ids}, fold)
+    transform = trainer.neural.fit_transform(context, {"fit": fit_ids}, fold)
     cache = trainer.new_cache(context, transform, treatment)
     key = [fold, ROUND_SEED] if k == 0 else [fold, ROUND_SEED, k]
     for cfg in pending:
@@ -274,7 +274,7 @@ def train_and_predict(trainer, context, fold, treatment, seed, setting, folder, 
     if set(ids) & set(test):
         raise RuntimeError("test_row_in_training_rows")
     targets = load_targets(ids)
-    transform = trainer.tn.fit_transform(context, {"fit": ids}, fold)
+    transform = trainer.neural.fit_transform(context, {"fit": ids}, fold)
     cache = trainer.new_cache(context, transform, treatment)
     model = trainer.make_model(treatment, transform, seed)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=wd)

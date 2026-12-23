@@ -6,7 +6,7 @@ fold a network is fitted on inner folds 1-3 for 500 epochs, and the earliest epo
 error on inner fold 0 is recorded. The network is then trained anew on the whole outer training
 partition for that number of epochs, with the feature transforms refitted, and predicts the test rows.
 
-    python3 experiments/default_configuration.py --output work/default [--cell E1:0:M1:42]
+    python3 experiments/train_default_neural.py --output work/default [--cell E1:0:M1:42]
 
 Finished cells are skipped. `predictions.csv` in the output folder gathers the finished cells.
 """
@@ -71,8 +71,8 @@ class Run:
                 raise RuntimeError("nonfinite_loss")
 
     def predict(self, group):
-        batch = neural._batch_to_device([self.cache.get(cid) for cid in group], "cuda:0", self.spec["graph"])
-        return neural._prediction(self.model, batch)
+        batch = neural.batch_to_device([self.cache.get(cid) for cid in group], "cuda:0", self.spec["graph"])
+        return neural.model_output(self.model, batch)
 
     def validation_mse(self, ids) -> float:
         self.model.eval()

@@ -33,7 +33,7 @@ The scripts read both repositories at the revisions used in the study and stop i
 ## 3. Regression and training median
 
 ```bash
-python3 experiments/run_regression.py --output work/regression
+python3 experiments/train_regression.py --output work/regression
 ```
 
 This takes a few hours on a CPU; `--evals E1` runs one split. The model families chosen in the study are in `results/predictions/regression_families.csv`. For the held-out families, the repository gives the regression predictions but no command.
@@ -53,9 +53,9 @@ The first command takes most of the time. The configurations chosen in the study
 ## 5. Experiments with the default configuration
 
 ```bash
-python3 experiments/default_configuration.py --output work/default          # graph edges
+python3 experiments/train_default_neural.py --output work/default          # graph edges
 python3 experiments/prepare_compiled_inputs.py --output work/compiled_inputs
-python3 experiments/compiled_models.py --inputs work/compiled_inputs --output work/compiled
+python3 experiments/train_compiled_neural.py --inputs work/compiled_inputs --output work/compiled
 ```
 
 `--cell E1:0:M1:42` trains a single network. For the backend indicator and for pretraining, the repository gives the predictions but no command.
@@ -63,7 +63,7 @@ python3 experiments/compiled_models.py --inputs work/compiled_inputs --output wo
 ## 6. Analytical estimates
 
 ```bash
-python3 experiments/analytical.py --output work/analytical.csv --runs runs.csv
+python3 experiments/estimate_analytical.py --output work/analytical.csv --runs runs.csv
 ```
 
 ## 7. Compare with the paper

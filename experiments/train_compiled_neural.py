@@ -10,7 +10,7 @@ epochs, and the epoch with the lowest error on inner fold 0 is recorded; fitting
 without improvement. The network is then trained anew on the whole outer training partition for that
 number of epochs and predicts the test rows.
 
-    python3 experiments/compiled_models.py --inputs work/compiled_inputs --output work/compiled [--cell E1:0:TM_structural:42]
+    python3 experiments/train_compiled_neural.py --inputs work/compiled_inputs --output work/compiled [--cell E1:0:TM_structural:42]
 
 Finished cells are skipped. `predictions.csv` in the output folder gathers the finished cells.
 """
@@ -31,7 +31,7 @@ from torch_geometric.data import Data
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
 from benchmark26 import neural  # noqa: E402
 from benchmark26.data import atomic_csv, atomic_json, load_context, load_targets, parts_for, rows  # noqa: E402
-from default_configuration import SEEDS, collect  # noqa: E402
+from train_default_neural import SEEDS, collect  # noqa: E402
 
 MODELS = ("TM_structural", "TG_structural", "TGF_structural")
 CELLS = [(e, f, m, s) for e in ("E1", "E2") for f in range(5) for m in MODELS for s in SEEDS]

@@ -361,7 +361,7 @@ def _make_example(
     return data
 
 
-def _batch_to_device(examples: list[Any], device, graph: bool):
+def batch_to_device(examples: list[Any], device, graph: bool):
     from torch_geometric.data import Batch
 
     if graph:
@@ -383,7 +383,7 @@ def _batch_to_device(examples: list[Any], device, graph: bool):
     return batch
 
 
-def _prediction(model, batch):
+def model_output(model, batch):
     output = model(batch)
     return output.reshape(-1)
 
@@ -483,8 +483,8 @@ def loss_step(model, optimizer, ids, variant, node_limit, cache, targets, torch)
     optimizer.zero_grad(set_to_none=True)
     total = 0.0
     for group in physical_groups(ids, cache.context["ledger"], node_limit, graph):
-        batch = _batch_to_device([cache.get(cid, variant) for cid in group], "cuda:0", graph)
-        predicted = _prediction(model, batch)
+        batch = batch_to_device([cache.get(cid, variant) for cid in group], "cuda:0", graph)
+        predicted = model_output(model, batch)
         actual = torch.tensor([targets[cid] for cid in group], dtype=torch.float32, device="cuda:0")
         loss = torch.nn.functional.mse_loss(predicted, actual, reduction="sum") / len(ids)
         loss.backward()
