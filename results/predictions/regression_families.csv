@@ -1,0 +1,34 @@
+evaluation,case,selected_family,mean_inner_r2
+E1,0,Extra Trees,0.633627
+E1,1,Extra Trees,0.789252
+E1,2,Extra Trees,0.799912
+E1,3,Extra Trees,0.606645
+E1,4,Extra Trees,0.801988
+E2,0,Extra Trees,0.887182
+E2,1,Histogram Gradient Boosting,0.881261
+E2,2,Histogram Gradient Boosting,0.872701
+E2,3,Extra Trees,0.885041
+E2,4,Histogram Gradient Boosting,0.890515
+E3,belem,Extra Trees,0.829934
+E3,jakarta,Extra Trees,0.798929
+E3,kyoto,Extra Trees,0.798779
+E3,lagos,Polynomial Regression,0.683368
+E3,lima,Extra Trees,0.809145
+E3,manila,Extra Trees,0.786414
+E3,nairobi,Extra Trees,0.824191
+E3,osaka,Extra Trees,0.795867
+E3,perth,Polynomial Regression,0.794505
+E3,quito,Extra Trees,0.818322
+E4,P01_ae,Extra Trees,
+E4,P02_dj,Extra Trees,
+E4,P03_ghz,Extra Trees,
+E4,P04_grover-noancilla,Extra Trees,
+E4,P05_qft,Extra Trees,
+E4,P06_qftentangled,Extra Trees,
+E4,P07_qnn,Extra Trees,
+E4,P08_qpeexact+qpeinexact,Extra Trees,
+E4,P09_qwalk-noancilla,Polynomial Regression,
+E4,P10_random,Extra Trees,
+E4,P11_realamprandom+twolocalrandom,Extra Trees,
+E4,P12_su2random,Extra Trees,
+E4,P13_wstate,Extra Trees,
