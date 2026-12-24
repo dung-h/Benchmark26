@@ -27,7 +27,7 @@ All files are in [`results/predictions/`](results/predictions/). Each neural row
 | `extended_search.csv` | Graph+MLP with six more candidate configurations | 3 |
 | `default_configuration.csv` | Graph edges, compiled-circuit inputs and backend indicator | 3 |
 | `pretraining.csv` | Training from scratch and after pretraining on simulator runtimes | 10 |
-| `baselines.csv` | Qonductor-based regression, training median, and the Qiskit, QCRE and Scholten-style estimates | |
+| `baselines.csv` | Qonductor-based regression, training median, IBM usage formula and Scholten-style estimate | |
 | `selected_configurations.csv` | Learning rate, weight decay, batch size and epochs chosen in every outer fold | |
 | `regression_families.csv` | Model family chosen by the regression procedure in every fold or case | |
 | `metrics.csv` | GB-MAE, MAE, R² and correlations of every model, overall and by source and backend | |
@@ -45,7 +45,7 @@ The files use these codes:
 | | | | `TM_backend`, `TM_backend_compiled` | MLP with backend indicator and log-scaled shots, without and with compiled features |
 | | | | `M-S`, `M-P`, `G-S`, `G-P` | MLP and Graph+MLP, from scratch (`S`) and pretrained (`P`) |
 | | | | `R0`, `C0` | Regression, training median |
-| | | | `A-Qiskit`, `A-QCRE`, `A-Scholten` | Qiskit and QCRE durations times shots; Scholten-style estimate |
+| | | | `A-IBM`, `A-Scholten` | IBM usage formula, Scholten-style estimate |
 
 ## Code
 
@@ -55,7 +55,7 @@ The files use these codes:
 | `tune_neural.py` | MLP and Graph+MLP: configuration search, ten networks per fold, held-out families |
 | `train_default_neural.py` | MLP and Graph+MLP with the default configuration, with and without graph edges |
 | `prepare_compiled_inputs.py`, `train_compiled_neural.py` | Models that take the compiled circuit |
-| `estimate_analytical.py` | Qiskit, QCRE and Scholten-style estimates |
+| `estimate_analytical.py` | IBM usage formula and Scholten-style estimate |
 | `score_predictions.py` | Errors, correlations and tables for the saved or your own predictions |
 
 The four modules in `benchmark26/` hold what these scripts share: data and splits, neural models, regression models, and compiled-circuit features.

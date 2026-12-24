@@ -25,7 +25,7 @@ RESULTS = Path(__file__).resolve().parents[1] / "results/predictions"
 THREE = (42, 1234, 31415)
 TEN = THREE + (7, 123, 2024, 2718, 5772, 16180, 27182)
 MAIN = ("M0", "M1", "G0", "G1")
-BASELINES = ("R0", "C0", "A-Qiskit", "A-QCRE", "A-Scholten")
+BASELINES = ("R0", "C0", "A-IBM", "A-Scholten")
 COVERED = {"A-Scholten": {"E1": 2289, "E2": 2289, "E3": 2289, "E4": 2251}}  # backends that report CLOPS
 DEFAULT = ("M1", "G1", "G1e", "TM_structural", "TG_structural", "TGF_structural")
 PRETRAINED = ("M-S", "M-P", "G-S", "G-P")
@@ -41,7 +41,7 @@ FILES = {
     "baselines.csv": ({e: BASELINES for e in ROWS}, ()),
 }
 NAMES = {
-    "C0": "Training median", "A-Qiskit": "Qiskit duration x shots", "A-QCRE": "QCRE duration x shots",
+    "C0": "Training median", "A-IBM": "IBM usage formula",
     "A-Scholten": "Scholten-style (2,289 runs)",
     "R0": "Qonductor-based regression", "M0": "MLP", "M1": "MLP + shots", "G0": "Graph+MLP", "G1": "Graph+MLP + shots",
     "TM_structural": "Compiled-feature MLP", "TG_structural": "Compiled-DAG Graph+MLP",
@@ -60,9 +60,11 @@ def mean(values) -> float:
 
 
 def pearson(x: list[float], y: list[float]) -> float:
+    if min(x) == max(x) or min(y) == max(y):
+        return math.nan  # a constant has no correlation; rounding could give a tiny spread instead of zero
     a, b = mean(x), mean(y)
     spread = math.sqrt(sum((u - a) ** 2 for u in x) * sum((v - b) ** 2 for v in y))
-    return sum((u - a) * (v - b) for u, v in zip(x, y)) / spread if spread > 0 else math.nan
+    return sum((u - a) * (v - b) for u, v in zip(x, y)) / spread
 
 
 def ranks(values: list[float]) -> list[float]:
@@ -140,14 +142,14 @@ def print_tables(table: list[dict[str, str]]) -> None:
     def line(file, treatment, evaluations):
         return NAMES[treatment], [value[(file, e, treatment, "all")][c] for e in evaluations for c in columns]
 
-    order = [("baselines.csv", t) for t in ("C0", "A-Qiskit", "A-QCRE", "R0")]
+    order = [("baselines.csv", t) for t in ("C0", "A-IBM", "R0")]
     compiled = [("default_configuration.csv", t) for t in ("TM_structural", "TG_structural", "TGF_structural")]
     head = ("GB-MAE", "MAE", "R2")
     show("Random split (first three columns) and unseen-circuit split",
          [line(f, t, ("E2", "E1")) for f, t in order + [("tuned.csv", t) for t in MAIN] + compiled], head * 2)
     show("Unseen backends", [line(f, t, ("E3",)) for f, t in order + [("tuned.csv", "M1"), ("tuned.csv", "G1")]], head)
     show("Held-out algorithm families", [line(f, t, ("E4",)) for f, t in order + [("held_out_families.csv", t) for t in MAIN]], head)
-    corr = [("baselines.csv", t) for t in ("A-Qiskit", "A-QCRE", "A-Scholten", "R0")] + [("tuned.csv", t) for t in MAIN]
+    corr = [("baselines.csv", t) for t in ("A-IBM", "A-Scholten", "R0")] + [("tuned.csv", t) for t in MAIN]
     places = [("E2", "all"), ("E1", "all"), ("E1", "source=ma_li"), ("E1", "source=qonductor"), ("E1", "source=qpack")]
     for measure in ("pearson", "spearman"):
         show(f"{measure.capitalize()} correlation (sources: unseen-circuit split)",

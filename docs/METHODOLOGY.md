@@ -68,7 +68,7 @@ Errors are absolute errors in seconds. Three weightings answer different questio
 
 ## Analytical estimators
 
-- **Qiskit and QCRE:** the critical-path duration of the compiled circuit times the shot count. QCRE leaves out the readout.
+- **IBM usage formula:** 2 s + shots × (250 µs + circuit duration), as in [IBM's documentation](https://quantum.cloud.ibm.com/docs/en/ibm-quantum-compute/estimate-job-run-time). The 2 s are the documented overhead of a job. The 250 µs are the default delay between shots of all ten backends. The circuit duration is the critical path of the compiled circuit, readout included: the quantity that Qiskit's `estimate_duration` returns.
 - **Scholten-style:** shots × compiled layer depth / CLOPS, for one circuit per job. CLOPS values come from the fake backends of qiskit-ibm-runtime 0.49.0. Belem, Lima and Quito report none, so 2,289 observations are covered.
 
-None of them is fitted, so an observation has the same estimate in every split.
+Neither is fitted, so an observation has the same estimate in every split.
